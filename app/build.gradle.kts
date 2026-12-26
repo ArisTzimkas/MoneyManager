@@ -62,4 +62,7 @@ dependencies {
     implementation(libs.androidx.activity)
     implementation(libs.glide)
     implementation(libs.circularprogressbar)
+
+    implementation(libs.sqlcipher.android)
+    implementation(libs.androidx.sqlite)
 }

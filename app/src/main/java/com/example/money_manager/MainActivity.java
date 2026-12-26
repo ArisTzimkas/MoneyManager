@@ -23,6 +23,7 @@ import com.example.money_manager.database.Migration1to2;
 import com.example.money_manager.database.Migration2to3;
 import com.example.money_manager.database.MyDatabase;
 
+import com.example.money_manager.security.DatabaseProvider;
 import com.google.android.material.navigation.NavigationView;
 
 
@@ -69,16 +70,8 @@ public class MainActivity extends AppCompatActivity {
             checkAndRequestNotificationPermission();
         }
         invalidateOptionsMenu();
-        try {
-            myDatabase = Room.databaseBuilder(getApplicationContext(), MyDatabase.class, "UserDB")
-                    .addMigrations(new Migration1to2(1, 2), new Migration2to3(2, 3))
-                    .allowMainThreadQueries() // Allow database operations on the main thread
-                    .build();
 
-        } catch (Exception e) {
-            Log.e("MainActivity", "Error creating database: " + e.getMessage());
-        }
-
+        myDatabase = DatabaseProvider.getDatabase(getApplicationContext());
 
         //firebase
         db=FirebaseFirestore.getInstance();

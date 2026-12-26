@@ -1,5 +1,5 @@
 [versions]
-agp = "8.13.0"
+agp = "9.5.3"
 circularprogressbar = "3.1.0"
 firebaseBom = "34.3.0"
 glide = "5.0.5"
@@ -21,8 +21,11 @@ cardview = "1.0.0"
 androidxActivity = "1.11.0"
 media3Common = "1.8.0"
 compiler = "3.2.0-alpha11"
+sqlcipherAndroid = "4.22.0"
+sqlite = "2.7.1"
 
 [libraries]
+androidx-sqlite = { module = "androidx.sqlite:sqlite", version.ref = "sqlite" }
 circularprogressbar = { module = "com.mikhaellopez:circularprogressbar", version.ref = "circularprogressbar" }
 firebase-analytics = { module = "com.google.firebase:firebase-analytics" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }
@@ -46,6 +49,7 @@ cardview = { group = "androidx.cardview", name = "cardview", version.ref = "card
 androidx-activity = { group = "androidx.activity", name = "activity", version.ref = "androidxActivity" }
 androidx-media3-common = { group = "androidx.media3", name = "media3-common", version.ref = "media3Common" }
 androidx-compiler = { group = "androidx.databinding", name = "compiler", version.ref = "compiler" }
+sqlcipher-android = { module = "net.zetetic:sqlcipher-android", version.ref = "sqlcipherAndroid" }
 
 [plugins]
 androidApplication = { id = "com.android.application", version.ref = "agp" }

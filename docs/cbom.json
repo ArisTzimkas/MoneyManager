@@ -1,0 +1,37 @@
+{
+  "cbomVersion": "1.0",
+  "project": "MoneyManager",
+  "scope": "local-android-only",
+  "notes": "Transactions are device-local (user-filtered) and excluded from exports/backup migrations.",
+  "assets": [
+    {
+      "component": "UserDB",
+      "purpose": "local-at-rest-database",
+      "algorithm": "SQLCIPHER-AES-256",
+      "quantumAssessment": "symmetric-256-bit-grover-resilient",
+      "keyManagement": "android-keystore-wrapped-dek",
+      "cryptoAgile": true,
+      "status": "implemented-or-in-progress"
+    },
+    {
+      "component": "CryptoAlgorithm",
+      "purpose": "policy-registry-and-downgrade-guard",
+      "algorithm": "ENUM-REGISTRY",
+      "blockedAlgorithms": ["plaintext"],
+      "status": "implemented"
+    },
+    {
+      "component": "KeyProvider",
+      "purpose": "key-lifecycle-abstraction",
+      "algorithm": "INTERFACE-ONLY",
+      "status": "implemented"
+    },
+    {
+      "component": "AuditSigner",
+      "purpose": "pqc-signature-port",
+      "algorithm": "ML-DSA-65-PLANNED",
+      "quantumAssessment": "pqc-fips-204-not-active",
+      "status": "interface-only-deferred"
+    }
+  ]
+}

@@ -10,10 +10,10 @@ import java.util.List;
 public interface MyDao {
 
     @Insert
-    public void addTransaction(Transactions transactions);
+    void addTransaction(Transactions transactions);
 
     @Insert
-    public void addCategory(Category category);
+    void addCategory(Category category);
 
 
     @Query("SELECT * FROM transactions")
@@ -49,8 +49,8 @@ public interface MyDao {
 
 
 
-    @Query("SELECT cid FROM expense_category WHERE category_name= :catname")
-    int getCatId(String catname);
+    @Query("SELECT cid FROM expense_category WHERE category_name= :catName")
+    int getCatId(String catName);
 
     @Query("SELECT MAX(cid) FROM expense_category")
     int getLastCategoryId();
@@ -65,7 +65,7 @@ public interface MyDao {
     Category getCategoryById(int cid);
 
     @Insert
-    public void addSchedule(Schedule schedule);
+    void addSchedule(Schedule schedule);
 
     @Query("SELECT MAX(sid) FROM schedule")
     int getLastSchedule();
